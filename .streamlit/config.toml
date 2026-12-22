@@ -1,3 +1,4 @@
 [theme]
+base = "dark"
 primaryColor = "#3D6FE0"
 baseRadius = "0.75rem"
