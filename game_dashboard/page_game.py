@@ -41,7 +41,7 @@ def render_game_page(frame: pd.DataFrame, game_name: str, as_of: pd.Timestamp) -
         else "No comparable transactions"
     )
 
-    columns = st.columns(6)
+    columns = [*st.columns(3), *st.columns(3)]
     render_kpi(columns[0], "Total spend", format_rupiah(stats["total"]), f"{stats['count']} transactions")
     render_kpi(columns[1], "Average per patch", format_rupiah(patch_average), f"{frame['Version'].nunique()} patches")
     render_kpi(columns[2], "Overpayment", format_rupiah(stats["overpay"]), f"{overpay_share:.1%} of spend", "bad")
@@ -56,7 +56,7 @@ def render_game_page(frame: pd.DataFrame, game_name: str, as_of: pd.Timestamp) -
     )
     render_kpi(columns[5], "Hit rate · at or below reference", hit_rate, recent_hit_rate)
 
-    st.subheader("Spending trends")
+    st.subheader("📈 Spending trends")
     selected_label = st.radio(
         "Time period",
         list(PERIOD_OPTIONS),
@@ -81,7 +81,7 @@ def render_game_page(frame: pd.DataFrame, game_name: str, as_of: pd.Timestamp) -
         theme="streamlit",
     )
 
-    st.subheader("Shops and items")
+    st.subheader("🏪 Shops and items")
     shop_column, item_column = st.columns([2, 3])
     shop_summary = (
         frame.groupby("Shop")
@@ -108,8 +108,8 @@ def render_game_page(frame: pd.DataFrame, game_name: str, as_of: pd.Timestamp) -
     )
     shop_figure.update_layout(
         height=max(300, 34 * len(shop_summary) + 80),
-        margin={"l": 8, "r": 8, "t": 12, "b": 8},
-        legend={"orientation": "h", "y": -0.15, "title_text": ""},
+        margin={"l": 8, "r": 8, "t": 40, "b": 8},
+        legend={"orientation": "h", "y": 1.0, "yanchor": "bottom", "title_text": ""},
         xaxis_title="Net position (+ overpayment, − savings)",
         yaxis_title=None,
         separators=",.",
@@ -150,7 +150,7 @@ def render_game_page(frame: pd.DataFrame, game_name: str, as_of: pd.Timestamp) -
         },
     )
 
-    st.subheader("Promotions and overpayments")
+    st.subheader("🏷️ Promotions and overpayments")
     promotion_column, overpay_column = st.columns(2)
     promotions = frame[
         frame["Reference"].notna()
@@ -174,7 +174,7 @@ def render_game_page(frame: pd.DataFrame, game_name: str, as_of: pd.Timestamp) -
     )
 
     conclusions, recommendations, evaluated = build_game_insights(frame, as_of)
-    st.subheader("Conclusions and recommendations")
+    st.subheader("💡 Conclusions and recommendations")
     render_methodology()
     conclusion_column, recommendation_column = st.columns(2)
     conclusion_column.markdown("#### Conclusions")

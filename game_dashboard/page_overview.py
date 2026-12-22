@@ -143,7 +143,7 @@ def render_overview(
         "good" if estimated_total_saving > 0 else "",
     )
 
-    st.subheader("Spending trends")
+    st.subheader("📈 Spending trends")
     left, right = st.columns([3, 1])
     selected_label = left.radio(
         "Time period",
@@ -187,7 +187,7 @@ def render_overview(
     )
     right.plotly_chart(donut, key="overview_category_share", width="stretch", theme="streamlit")
 
-    st.subheader("Key takeaways and recommendations")
+    st.subheader("💡 Key takeaways and recommendations")
     if total_evaluated <= 0:
         headline = "Avoidable spend could not be assessed yet: no recent transaction has a usable benchmark."
     elif estimated_total_saving > 0:

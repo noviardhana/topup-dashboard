@@ -134,7 +134,9 @@ def main() -> None:
         unsafe_allow_html=True,
     )
 
-    tab_labels = ["Overview", *data.keys()]
+    tab_labels = ["📊 Overview"] + [
+        f"{'⚔️' if category == BOOSTING_CATEGORY else '🎮'} {category}" for category in data
+    ]
     tabs = st.tabs(tab_labels)
     with tabs[0]:
         render_overview(data, as_of, float(monthly_budget))

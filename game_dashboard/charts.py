@@ -72,6 +72,7 @@ def style_figure(figure: go.Figure, period: str, order: pd.Index, height: int = 
         hovermode="x unified",
         hoverlabel={"font_size": 12},
         bargap=0.3,
+        barcornerradius=6,
         xaxis_title=None,
         yaxis_title=None,
         separators=",.",

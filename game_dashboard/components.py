@@ -115,14 +115,22 @@ def format_recommendations(items: list[dict[str, Any]], limit: int | None = None
     selected_items = items if limit is None else items[:limit]
     output = []
     for item in selected_items:
-        priority = str(item.get("priority", "Monitor")).upper()
+        priority = str(item.get("priority", "Monitor"))
+        colour = {"High": "red", "Medium": "orange"}.get(priority, "gray")
         confidence = item.get("confidence")
-        evidence_text = f" · {evidence_label(confidence)} evidence" if confidence is not None else ""
-        text = f"**{priority}{evidence_text}** — {item['text']}"
+        evidence_text = f" :blue-badge[{evidence_label(confidence)} evidence]" if confidence is not None else ""
+        text = f":{colour}-badge[{priority.upper()}]{evidence_text}\n\n{item['text']}"
         if item.get("est", 0) > 0:
             text += f" _(estimated avoidable spend: {format_rupiah(item['est'])})_"
         output.append(text)
     return output
+
+
+def _render_cards(items: list[str]) -> None:
+    """Render each formatted recommendation in its own bordered card."""
+    for item in items:
+        with st.container(border=True):
+            st.markdown(item)
 
 
 def render_recommendations(
@@ -148,10 +156,10 @@ def render_recommendations(
         render_bullets([], empty_recommendation_message(evaluated_transactions))
         return
     formatted = format_recommendations(recommendations)
-    render_bullets(formatted[:limit])
+    _render_cards(formatted[:limit])
     if expand_rest and len(formatted) > limit:
         with st.expander(f"View remaining {len(formatted) - limit} recommendations"):
-            render_bullets(formatted[limit:])
+            _render_cards(formatted[limit:])
 
 
 def render_methodology() -> None:

@@ -62,7 +62,7 @@ def render_boosting_page(frame: pd.DataFrame, as_of: pd.Timestamp) -> None:
         f"{len(account_care)} bookings" if not account_care.empty else "No account-care bookings",
     )
 
-    st.subheader("Spending trends")
+    st.subheader("📈 Spending trends")
     selected_label = st.radio(
         "Time period",
         list(PERIOD_OPTIONS),
@@ -111,7 +111,7 @@ def render_boosting_page(frame: pd.DataFrame, as_of: pd.Timestamp) -> None:
         theme="streamlit",
     )
 
-    st.subheader("Pricing by service type")
+    st.subheader("💳 Pricing by service type")
     pricing_column, daily_rate_column = st.columns([3, 2])
     content_summary = (
         frame.groupby("Content")["Amount"]
@@ -153,7 +153,7 @@ def render_boosting_page(frame: pd.DataFrame, as_of: pd.Timestamp) -> None:
         )
 
     conclusions, recommendations, evaluated = build_boosting_insights(frame, as_of)
-    st.subheader("Conclusions and recommendations")
+    st.subheader("💡 Conclusions and recommendations")
     render_methodology()
     conclusion_column, recommendation_column = st.columns(2)
     conclusion_column.markdown("#### Conclusions")
